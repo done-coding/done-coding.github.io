@@ -17,7 +17,7 @@ after: ""
 | --- | --- | --- |
 | `pnpm verify`、`pnpm lint`；不过则查明原因 | 已完成 | `e774742` |
 | 显式路径提交 `apps/forge-site/content/` 的两处变动 | 已完成 | `9b363b3` |
-| 刷新 forge-site（及受影响的 site-platform、根）快照，归档本批，`done-coding harness lists` / `check` 通过 | 已完成 | 见回填 |
+| 刷新 forge-site（及受影响的 site-platform、根）快照，归档本批，`done-coding harness lists` / `check` 通过 | 已完成 | `21913fb` |
 | 本地预览：`/forge/demo/` 演示首页、`/forge/docs/` 侧栏「演示项目」分组、`/forge/v/0.102.0/` 旧版文档 | 已完成 | `9b363b3` |
 | 收工（不推送，推送由用户另行授权） | | |
 
@@ -41,4 +41,4 @@ after: ""
 
 ## 收口
 
-站点修复 `e774742`，内容 `9b363b3`，快照与归档 sha 见回填。未完成：无。未推送。
+站点修复 `e774742`，内容 `9b363b3`，快照与归档 `21913fb`。未完成：无。未推送。
