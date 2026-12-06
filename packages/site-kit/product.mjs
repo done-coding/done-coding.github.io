@@ -202,6 +202,9 @@ export const defineProductSite = ({
 
   const site = defineSite({ base, title, description: tagline });
   site.srcDir = GENERATED_DIR;
+  // 整站元数据（页面哈希表与含各版本侧栏的站点数据）拆成一个可缓存脚本，不内联进每页；
+  // 否则它随版本数增长，旧版页面也会超出单页体积预算。说明见 README「元数据拆分」
+  site.metaChunk = true;
   if (npmPackages.length > 0) {
     site.themeConfig.npmPackages = npmPackages;
   }

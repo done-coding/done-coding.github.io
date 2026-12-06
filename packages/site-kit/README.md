@@ -27,6 +27,12 @@ export { default } from "@done-coding/site-kit/theme";
 
 本地搜索用 VitePress 自带的 minisearch，按空格和标点分词：中文正文是连续字符，只能按词首匹配，标题和以搜索词开头的分句（以标点分隔）能搜到，分句中间的词搜不到。
 
+## 元数据拆分
+
+配置工厂打开 VitePress 的 `metaChunk`（官方站点配置项，标注 experimental，已在 1.6.4 验证），把页面哈希表和站点数据（含各版本侧栏）放进 `assets/chunks/metadata.<hash>.js`，各页共用并可缓存。不打开时这份数据内联进每个 HTML，随版本数和页数增长：forge 有 4 个版本时约 138 KB，旧版页面也因此超出 `pageKB` 预算。拆出后它计入脚本样式预算 `assetKB`。
+
+风险：experimental 选项可能在 VitePress 升级时改名或改变行为。升级 VitePress 前重跑 `pnpm verify`，并确认页面不再内联 `__VP_HASH_MAP__`、站内跳转正常。要收回时删掉 `product.mjs` 里的 `site.metaChunk = true`，再按需调整 `pageKB`。
+
 ## 为什么选 VitePress
 
 - 内容产物的正文是 Markdown，VitePress 直接渲染，不用转换。

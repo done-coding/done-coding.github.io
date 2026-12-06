@@ -779,6 +779,13 @@ const testFixtureBuild = (site) => {
     );
     const docPage = read(built.dist, "docs/overview.html");
     expect(
+      `${name} 站点元数据拆成共用脚本、不内联进页面`,
+      !docPage.includes("__VP_HASH_MAP__") &&
+        new RegExp(
+          `<script type="module" src="${base}assets/chunks/metadata\\.[\\w-]+\\.js"`,
+        ).test(docPage),
+    );
+    expect(
       `${name} 导航进入页面`,
       docPage.includes(`${base}docs/guide/start.html`) &&
         docPage.includes("样例指南"),
