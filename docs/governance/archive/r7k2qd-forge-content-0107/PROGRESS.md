@@ -18,7 +18,7 @@ forge 用 `publish:content` 写入 `apps/forge-site/content/0.107.0/`（来源 `
 | `pnpm verify`、`pnpm lint` 校验 0.107.0 合契约、站点可构建 | 已完成 | `3a02d91` |
 | 显式路径提交 `apps/forge-site/content/` 的两处变动 | 已完成 | `3a02d91` |
 | 本地预览：`/forge/docs/a2ui/`、`/forge/docs/plugin-report/`、`/forge/demo/#/other/a2ui` | 已完成 | `3a02d91` |
-| 刷新 forge-site、根、site-platform 快照，归档本批，`done-coding harness lists` / `check` 通过 | 已完成 | 见回填 |
+| 刷新 forge-site、根、site-platform 快照，归档本批，`done-coding harness lists` / `check` 通过 | 已完成 | `ada9af9` |
 | 收工 | | |
 
 ## 边界
@@ -33,4 +33,4 @@ forge 用 `publish:content` 写入 `apps/forge-site/content/0.107.0/`（来源 `
 
 ## 收口
 
-内容 `3a02d91`，快照与归档 sha 见回填。未完成：无。推送上线由用户授权执行（与 a20950 的 4 个提交一起），线上复查在推送后做。
+内容 `3a02d91`，快照与归档 `ada9af9`。未完成：无。推送上线由用户授权执行（与 a20950 的 4 个提交一起），线上复查在推送后做。
