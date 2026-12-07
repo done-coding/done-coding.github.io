@@ -2,7 +2,7 @@
 
 ## 技术快照
 
-VitePress 站点，`.vitepress/` 只有配置和主题入口，逻辑在 `packages/site-kit`。读 `content/` 下全部版本目录，`current.json` 指向的为当前版本，生成不进仓的 `.generated/` 作为源目录。内容按纯 Markdown 渲染（关闭原始 HTML，`{{ }}` 转义），正文中的尖括号与标签按文本显示。当前内容产物有 0.100.1、0.100.2、0.102.0、0.105.1 四个版本，`current.json` 指向 0.105.1（来源 `done-coding-forge@0a06f2e`）。当前版本的演示在 `/forge/demo/`，是用 forge 搭的完整应用「AI 内容工作室」：数据由浏览器内的模拟后端提供，任意账号可登录，刷新即复位；页面覆盖内容生产、流程编排、智能客服（含独立的访客端聊天窗 `visitor.html`）、知识库问答、运营与配置，并有「看它是怎么做出来的」系列讲解页。文档侧栏首组为「演示项目」（34 页），逐页写明页面级组件与配置结构，链接直达演示对应页面；其后是 core、agent、flow、plugin-theme、plugin-tour 五组组件文档。三个历史版本只发布文档，其演示引用 `/forge/demo/` 绝对路径，按契约不发布。尚未安装 `@done-coding/forge`，正文用到组件时再装。
+VitePress 站点，`.vitepress/` 只有配置和主题入口，逻辑在 `packages/site-kit`。读 `content/` 下全部版本目录，`current.json` 指向的为当前版本，生成不进仓的 `.generated/` 作为源目录。内容按纯 Markdown 渲染（关闭原始 HTML，`{{ }}` 转义），正文中的尖括号与标签按文本显示。当前内容产物有 0.100.1、0.100.2、0.102.0、0.105.1、0.107.0 五个版本，`current.json` 指向 0.107.0（来源 `done-coding-forge@3da82da`）。当前版本的演示在 `/forge/demo/`，是用 forge 搭的完整应用「AI 内容工作室」：数据由浏览器内的模拟后端提供，任意账号可登录，刷新即复位；页面覆盖内容生产、流程编排、智能客服（含独立的访客端聊天窗 `visitor.html`）、知识库问答、运营与配置、其他形态（含「AI 在对话里给出表单」：对话中由 AI 描述、forge 组件渲染的退款申请表等），并有「看它是怎么做出来的」系列讲解页。文档侧栏首组为「演示项目」（35 页），逐页写明页面级组件与配置结构，链接直达演示对应页面；其后是 core、agent、flow、a2ui、plugin-theme、plugin-tour、plugin-report 七组包文档。四个历史版本只发布文档，其演示引用 `/forge/demo/` 绝对路径，按契约不发布。尚未安装 `@done-coding/forge`，正文用到组件时再装。
 
 ## 业务快照
 
