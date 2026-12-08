@@ -1,0 +1,1 @@
+import{u as n}from"./index-Cx9kL4j8.js";import{l as r,c as a,j as s}from"./vue-D8dXwhdX.js";const u=768,d=()=>{const{activeBreakpoint:o}=n(),e=s(!1),t=typeof window<"u"&&window.innerWidth<u;return r(()=>{e.value=!0}),a(()=>e.value?o.value==="xs":t)};export{d as u};
