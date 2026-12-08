@@ -395,6 +395,16 @@ const testAnalytics = () => {
     "门户记录 cli 点击事件",
     home.includes('data-umami-event="portal-to-cli"'),
   );
+  expect(
+    "门户 request 入口指向 GitHub 仓并记录点击事件",
+    /<a\s+class="entry"\s+href="https:\/\/github\.com\/done-coding\/done-coding-request"\s+data-umami-event="portal-to-request"\s*>/.test(
+      home,
+    ),
+  );
+  expect(
+    "隐私说明写明门户到 request 仓库的点击事件",
+    read(portalOn.dist, "privacy.html").includes("request 的 GitHub 仓库"),
+  );
 
   const privacyOff = read(portalOff.dist, "privacy.html");
   const privacyOn = read(portalOn.dist, "privacy.html");
