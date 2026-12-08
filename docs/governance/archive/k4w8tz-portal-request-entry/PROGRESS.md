@@ -17,7 +17,7 @@ after: "r7k2qd"
 | --- | --- | --- |
 | 首页 request 入口、meta description 与导语；隐私说明补点击事件；测试 | 已完成 | `a9867d3` |
 | `pnpm verify`、`pnpm lint` 通过；浏览器查看首页（1280、375 宽）与隐私说明 | 已完成 | `a9867d3` |
-| 刷新 portal 与根快照，归档本批，`done-coding harness lists` / `check` 通过 | 已完成 | 见回填 |
+| 刷新 portal 与根快照，归档本批，`done-coding harness lists` / `check` 通过 | 已完成 | `8ff8535` |
 | 收工（不推送） | | |
 
 ## 边界
@@ -39,4 +39,4 @@ after: "r7k2qd"
 
 ## 收口
 
-代码 `a9867d3`，快照与归档 sha 见回填。未完成：无。未推送。
+代码 `a9867d3`，快照与归档 `8ff8535`。未完成：无。未推送。
