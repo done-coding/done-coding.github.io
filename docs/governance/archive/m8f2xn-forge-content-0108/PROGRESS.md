@@ -18,7 +18,7 @@ forge 用 `publish:content` 写入 `apps/forge-site/content/0.108.1/`（来源 `
 | 复核 `9fe5c76` 合内容产物契约与提交约定 | 已完成 | `9fe5c76` |
 | `pnpm verify`、`pnpm lint` | 已完成 | `9fe5c76` |
 | 本地预览：`/forge/` 当前版本 0.108.1；`/forge/demo/#/service/desk` 在「霓虹片场」下「查询」按钮与开关为主题品红 | 已完成 | `9fe5c76` |
-| 刷新 forge-site、根、site-platform 快照，归档本批，`done-coding harness lists` / `check` 通过 | 已完成 | |
+| 刷新 forge-site、根、site-platform 快照，归档本批，`done-coding harness lists` / `check` 通过 | 已完成 | `b87f4d8` |
 | 收工 | | |
 
 ## 边界
@@ -34,4 +34,4 @@ forge 用 `publish:content` 写入 `apps/forge-site/content/0.108.1/`（来源 `
 
 ## 收口
 
-内容 `9fe5c76`（forge 会话提交），快照与归档见本批提交。未完成：无。推送上线由用户授权执行（与 `8a2f752`、`4bbd22a` 一起），线上复查在推送后做。
+内容 `9fe5c76`（forge 会话提交），快照与归档 `b87f4d8`。未完成：无。推送上线由用户授权执行（与 `8a2f752`、`4bbd22a` 一起），线上复查在推送后做。
