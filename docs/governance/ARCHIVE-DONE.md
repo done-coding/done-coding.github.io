@@ -3,7 +3,7 @@
 > 文档定位：快照型清单 · **[MUST] 由 `scripts/governance-lists.py` 重生成，[MUST NOT] 手工维护**
 > 归档目录 [MUST] 只留 `PROGRESS.md`（条目正文交付时删除）。
 
-共 **17** 个已交付批次。
+共 **18** 个已交付批次。
 
 | 批次 | 所涉领域 | 交付记录 |
 |---|---|---|
@@ -18,6 +18,7 @@
 | `k4w8tz-portal-request-entry` | portal · site-platform | [PROGRESS](archive/k4w8tz-portal-request-entry/PROGRESS.md) |
 | `llnaz0-demo-links` | forge-site · site-platform | [PROGRESS](archive/llnaz0-demo-links/PROGRESS.md) |
 | `m7qcuj-analytics-domain-scope` | portal · site-platform | [PROGRESS](archive/m7qcuj-analytics-domain-scope/PROGRESS.md) |
+| `m8f2xn-forge-content-0108` | forge-site · site-platform | [PROGRESS](archive/m8f2xn-forge-content-0108/PROGRESS.md) |
 | `nfp6e3-site-features` | cli-site · forge-site · portal · site-platform | [PROGRESS](archive/nfp6e3-site-features/PROGRESS.md) |
 | `p3x9ve-pages-deploy-split` | site-platform | [PROGRESS](archive/p3x9ve-pages-deploy-split/PROGRESS.md) |
 | `r7k2qd-forge-content-0107` | forge-site · site-platform | [PROGRESS](archive/r7k2qd-forge-content-0107/PROGRESS.md) |
