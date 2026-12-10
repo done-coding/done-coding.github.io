@@ -19,7 +19,7 @@ forge 0.109.0 已发布（`done-coding-forge@4695a30`）。本批在 forge 仓�
 | `pnpm verify`、`pnpm lint` | 已完成 | `e777365` |
 | 本地预览：`/forge/` 当前版本 0.109.0；演示切 English 后菜单与工作台为英文、刷新后仍是英文、`?lang=en` 直接打开英文 | 已完成 | `e777365` |
 | 显式路径提交 `apps/forge-site/content/` 的两处变动 | 已完成 | `e777365` |
-| 刷新 forge-site、根、site-platform 快照，归档本批，`done-coding harness lists` / `check` 通过 | 已完成 | |
+| 刷新 forge-site、根、site-platform 快照，归档本批，`done-coding harness lists` / `check` 通过 | 已完成 | `e03c6cb` |
 | 收工 | | |
 
 ## 边界
@@ -36,4 +36,4 @@ forge 0.109.0 已发布（`done-coding-forge@4695a30`）。本批在 forge 仓�
 
 ## 收口
 
-内容 `e777365`，快照与归档见本批提交。未完成：无。推送上线由用户授权执行，线上复查在推送后做。
+内容 `e777365`，快照与归档 `e03c6cb`。未完成：无。推送上线由用户授权执行，线上复查在推送后做。
