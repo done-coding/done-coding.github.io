@@ -1,0 +1,1 @@
+import{C as s}from"./service-visitor-BX6wyj8e.js";import{r as i}from"./index-DkFP-K7_.js";import{i as e}from"./vue-BGJF_WqI.js";const a=()=>{const o=e(s,void 0);return{can:r=>o?o.havePermission(r):!i(r)}};export{a as u};

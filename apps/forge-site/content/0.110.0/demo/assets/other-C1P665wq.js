@@ -1,0 +1,1 @@
+import{r as i}from"./request-BgHLMSb2.js";const e=(t,o)=>i({url:t,method:"POST",data:o}).then(c=>c.data),r=t=>e("/other/richtext/detail",{id:t==null?void 0:t.id}),s=t=>e("/other/richtext/save",t),d=()=>e("/other/voice/script");export{s as a,r as b,d as o};
