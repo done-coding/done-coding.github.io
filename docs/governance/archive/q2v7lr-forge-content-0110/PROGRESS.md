@@ -19,7 +19,7 @@ forge 0.110.0 已发布（`done-coding-forge@a322502`）。本批在 forge 仓�
 | `pnpm verify`、`pnpm lint` | 已完成 | `5c61f35` |
 | 本地预览：`/forge/` 当前版本 0.110.0；新增文档页可访问；演示英文菜单为短名、有开屏 | 已完成 | `5c61f35` |
 | 显式路径提交 `apps/forge-site/content/` 的两处变动 | 已完成 | `5c61f35` |
-| 刷新 forge-site、根、site-platform 快照，归档本批，`done-coding harness lists` / `check` 通过 | 已完成 | |
+| 刷新 forge-site、根、site-platform 快照，归档本批，`done-coding harness lists` / `check` 通过 | 已完成 | `bf9a02c` |
 | 收工 | | |
 
 ## 边界
@@ -38,4 +38,4 @@ forge 0.110.0 已发布（`done-coding-forge@a322502`）。本批在 forge 仓�
 
 ## 收口
 
-内容 `5c61f35`，快照与归档见本批提交。未完成：无。推送上线由用户授权执行，线上复查在推送后做。
+内容 `5c61f35`，快照与归档 `bf9a02c`。未完成：无。推送上线由用户授权执行，线上复查在推送后做。
