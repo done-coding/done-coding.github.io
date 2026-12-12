@@ -19,7 +19,7 @@ forge 0.110.1 已发布（`done-coding-forge@60b652e`）。本批在 forge 仓�
 | `pnpm verify`、`pnpm lint` | 已完成 | `6361d55` |
 | 本地预览：`/forge/` 当前版本 0.110.1；演示中不存在的地址进 404 | 已完成 | `6361d55` |
 | 显式路径提交 `apps/forge-site/content/` 的两处变动 | 已完成 | `6361d55` |
-| 刷新 forge-site、根、site-platform 快照，归档本批，`done-coding harness lists` / `check` 通过 | 已完成 | |
+| 刷新 forge-site、根、site-platform 快照，归档本批，`done-coding harness lists` / `check` 通过 | 已完成 | `9bf98d6` |
 | 收工 | | |
 
 ## 边界
@@ -37,4 +37,4 @@ forge 0.110.1 已发布（`done-coding-forge@60b652e`）。本批在 forge 仓�
 
 ## 收口
 
-内容 `6361d55`，快照与归档见本批提交。未完成：无。推送上线由用户授权执行（与 q2v7lr 的 3 个提交一起），线上复查在推送后做。
+内容 `6361d55`，快照与归档 `9bf98d6`。未完成：无。推送上线由用户授权执行（与 q2v7lr 的 3 个提交一起），线上复查在推送后做。
