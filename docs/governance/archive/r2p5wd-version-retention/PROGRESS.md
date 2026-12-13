@@ -18,7 +18,7 @@ forge 两天内发了 6 个版本，站点有 11 个版本：forge 内容目录 
 | `site.config.json` 的 `searchIndexKB` 1536 → 2048；搜索索引超预算用例改为按配置取值 | 已完成 | `96dfeea` |
 | site-kit 按保留规则选择发布的版本；新增 `pnpm content:prune` 删除超出规则的目录；测试覆盖规则与「内容目录无多余版本」 | 已完成 | `96dfeea` |
 | 删除 forge 0.100.1、0.100.2、0.102.0、0.105.1、0.107.0、0.110.0 六个版本目录 | 已完成 | `be3b504` |
-| 契约（AGENTS.md）、site-kit README、快照同步；`pnpm verify`、`pnpm lint`、`done-coding harness check` 通过 | 已完成 | |
+| 契约（AGENTS.md）、site-kit README、快照同步；`pnpm verify`、`pnpm lint`、`done-coding harness check` 通过 | 已完成 | `74f4132` |
 | 收工（推送由用户另行授权；告知 forge 会话） | | |
 
 ## 决策
@@ -36,4 +36,4 @@ forge 两天内发了 6 个版本，站点有 11 个版本：forge 内容目录 
 
 ## 收口
 
-删除旧版本 `be3b504`，规则与预算 `96dfeea`，契约与快照见本批归档提交。未完成：无。推送由用户授权执行。
+删除旧版本 `be3b504`，规则与预算 `96dfeea`，契约与快照 `74f4132`。未完成：无。推送由用户授权执行。
