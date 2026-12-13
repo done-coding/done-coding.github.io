@@ -19,7 +19,7 @@ forge 0.112.0 已发布（`done-coding-forge@beb79d9`）。按惯例每个正式
 | `pnpm verify`、`pnpm lint` | 已完成 | `9b73c78` |
 | 本地预览：`/forge/` 当前版本 0.112.0；演示工作台与 404 正常 | 已完成 | `9b73c78` |
 | 显式路径提交 `apps/forge-site/content/` 的两处变动 | 已完成 | `9b73c78` |
-| 刷新 forge-site、根、site-platform 快照，归档本批，`done-coding harness lists` / `check` 通过 | 已完成 | |
+| 刷新 forge-site、根、site-platform 快照，归档本批，`done-coding harness lists` / `check` 通过 | 已完成 | `65c5dbc` |
 | 收工 | | |
 
 ## 边界
@@ -36,4 +36,4 @@ forge 0.112.0 已发布（`done-coding-forge@beb79d9`）。按惯例每个正式
 
 ## 收口
 
-内容 `9b73c78`，快照与归档见本批提交。未完成：无。推送上线由用户授权执行（与 n4k8ra 的 3 个提交一起），线上复查在推送后做。
+内容 `9b73c78`，快照与归档 `65c5dbc`。未完成：无。推送上线由用户授权执行（与 n4k8ra 的 3 个提交一起），线上复查在推送后做。
