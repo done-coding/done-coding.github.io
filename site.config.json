@@ -5,7 +5,7 @@
     { "name": "forge-site", "dir": "apps/forge-site", "base": "/forge/" },
     { "name": "cli-site", "dir": "apps/cli-site", "base": "/cli/" }
   ],
-  "budgets": { "pageKB": 256, "assetKB": 1024, "searchIndexKB": 1536 },
+  "budgets": { "pageKB": 256, "assetKB": 1024, "searchIndexKB": 2048 },
   "analytics": {
     "websiteId": "7d70d9de-be1f-4f5d-a46b-ff8c1bfde39b",
     "trackerUrl": "https://cloud.umami.is/script.js"

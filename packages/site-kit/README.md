@@ -43,6 +43,14 @@ export { default } from "@done-coding/site-kit/theme";
 
 `smoke/` 是最小冒烟站点，`fixtures/` 是内容产物样例，都只由 `scripts/test-site.mjs` 使用，不发布。
 
+## 历史版本保留
+
+`content/` 下的版本目录不全部发布：正式版 `x.y.z` 按 `x.y` 归为一个系列，每个系列只留最新一版（如 0.110.1 取代 0.110.0），再取最新的 `KEEP_VERSION_LINES`（5）个系列；当前版本总在其中。非 `x.y.z` 写法（如带预发布后缀）各自成一系列。规则在 `content.mjs` 的 `retainedVersions`，构建只读保留的版本。
+
+原因：产品发版频繁时，每个版本约 800 个文件，仓库和构建时间随版本数增长；共用元数据脚本也带着每个版本的侧栏（forge 每版约 35 KB）。被淘汰版本的地址变为 404。
+
+产品仓导出新版本后运行 `pnpm content:prune` 删除超出规则的目录（`--dry-run` 只列出）；`pnpm verify` 在内容目录有多余版本时失败。要多保留，改 `KEEP_VERSION_LINES`；删掉的目录可从 git 历史找回。
+
 ## npm 版本徽章
 
 `defineProductSite` 可选 `packages` 数组，每项为 `{ name, doc? }`：`name` 是合法且不重复的 npm 包名；`doc` 是相对当前版本 `docs/` 的文档路径，可省略 `.md`，目录以 `/` 结尾。提供 `doc` 时文档必须存在，否则构建失败并说明。未传或空数组保持原有行为。

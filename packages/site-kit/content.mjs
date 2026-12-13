@@ -107,9 +107,62 @@ const loadVersion = (contentRoot, version) => {
 const newestFirst = (a, b) =>
   b.version.localeCompare(a.version, "en", { numeric: true });
 
+/** 发布的版本系列数（含当前版本所在系列），说明见 site-kit README「历史版本保留」 */
+export const KEEP_VERSION_LINES = 5;
+
+/** 正式版 x.y.z 按 x.y 归为一个系列；其余写法（如带预发布后缀）各自成一系列 */
+const versionLine = (version) =>
+  /^(\d+\.\d+)\.\d+$/.exec(version)?.[1] ?? version;
+
+const compareVersions = (a, b) => b.localeCompare(a, "en", { numeric: true });
+
+/**
+ * 每个系列只留最新一版，再取最新的 keep 个系列；当前版本总在其中，并代表它所在的系列。
+ * 返回要发布的版本集合。
+ */
+export const retainedVersions = (
+  versions,
+  current,
+  keep = KEEP_VERSION_LINES,
+) => {
+  const newestOfLine = new Map([[versionLine(current), current]]);
+  for (const version of [...versions].sort(compareVersions)) {
+    const line = versionLine(version);
+    if (!newestOfLine.has(line)) {
+      newestOfLine.set(line, version);
+    }
+  }
+  const kept = [...newestOfLine.values()].sort(compareVersions).slice(0, keep);
+  if (!kept.includes(current)) {
+    kept[kept.length - 1] = current;
+  }
+  return new Set(kept);
+};
+
+const versionDirs = (contentRoot) =>
+  readdirSync(contentRoot).filter((entry) =>
+    isDirectory(join(contentRoot, entry)),
+  );
+
+const readCurrentVersion = (contentRoot) => {
+  const currentPath = join(contentRoot, "current.json");
+  return existsSync(currentPath) ? readJson(currentPath)?.version : undefined;
+};
+
+/** content/ 下超出保留规则、不再发布的版本目录名，供清理脚本删除 */
+export const retiredVersions = (contentRoot) => {
+  const current = readCurrentVersion(contentRoot);
+  if (typeof current !== "string") {
+    return [];
+  }
+  const dirs = versionDirs(contentRoot);
+  const kept = retainedVersions(dirs, current);
+  return dirs.filter((entry) => !kept.has(entry)).sort(compareVersions);
+};
+
 /**
  * 没有 current.json 返回 null，表示内容尚未到位；其余不合契约一律抛错。
- * content/ 下的每个目录都是一个版本，current.json 指定默认显示的版本，其余放进 archived。
+ * content/ 下的版本目录按保留规则发布：current.json 指定默认显示的版本，其余保留的放进 archived。
  */
 export const loadContent = (contentRoot) => {
   const currentPath = join(contentRoot, "current.json");
@@ -127,10 +180,10 @@ export const loadContent = (contentRoot) => {
   if (typeof source !== "string" || source === "") {
     fail(currentPath, "source 必须是非空字符串");
   }
-  const archived = readdirSync(contentRoot)
-    .filter(
-      (entry) => entry !== version && isDirectory(join(contentRoot, entry)),
-    )
+  const dirs = versionDirs(contentRoot);
+  const kept = retainedVersions(dirs, version);
+  const archived = dirs
+    .filter((entry) => entry !== version && kept.has(entry))
     .map((entry) => loadVersion(contentRoot, entry))
     .sort(newestFirst);
   return { ...loadVersion(contentRoot, version), source, archived };

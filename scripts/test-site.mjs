@@ -16,6 +16,10 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { indexablePages, renderSitemap } from "./site-pages.mjs";
+import {
+  retainedVersions,
+  retiredVersions,
+} from "../packages/site-kit/content.mjs";
 
 const repo = resolve(import.meta.dirname, "..");
 const script = (name) => join(repo, "scripts", name);
@@ -299,10 +303,14 @@ const testSeoAndA11y = () => {
       ),
     searchResult.output,
   );
+  // 取比当前预算多 1 KB，预算调整后用例不用跟着改
+  const overSearchBudget =
+    JSON.parse(readFileSync(join(repo, "site.config.json"), "utf8")).budgets
+      .searchIndexKB + 1;
   expectCheckFails(
     "搜索索引超出单列预算",
-    (dir) => writeSearchIndex(dir, 1600),
-    "@localSearchIndexroot.test.js 体积 1600 KB，超过搜索索引预算",
+    (dir) => writeSearchIndex(dir, overSearchBudget),
+    `@localSearchIndexroot.test.js 体积 ${overSearchBudget} KB，超过搜索索引预算`,
   );
   expectCheckFails(
     "页面超出体积预算",
@@ -1123,11 +1131,47 @@ const allText = (dir) =>
     .filter((entry) => entry.isFile() && /\.(?:html|js)$/.test(entry.name))
     .map((entry) => readFileSync(join(entry.parentPath, entry.name), "utf8"));
 
+const testRetention = () => {
+  const kept = (versions, current, keep) =>
+    [...retainedVersions(versions, current, keep)].sort().join(",");
+  expect(
+    "历史版本每个系列只留最新补丁版",
+    kept(["0.110.0", "0.110.1", "0.109.0"], "0.110.1") === "0.109.0,0.110.1",
+  );
+  expect(
+    "历史版本只保留最新的若干系列",
+    kept(["0.1.0", "0.2.0", "0.3.0", "0.4.0"], "0.4.0", 2) === "0.3.0,0.4.0",
+  );
+  expect(
+    "版本按数值比较，0.10 新于 0.9",
+    kept(["0.9.0", "0.10.0", "0.8.0"], "0.10.0", 2) === "0.10.0,0.9.0",
+  );
+  expect(
+    "当前版本总被保留，即使不是最新",
+    kept(["0.1.0", "0.2.0", "0.3.0"], "0.1.0", 2) === "0.1.0,0.3.0",
+  );
+  expect(
+    "非 x.y.z 写法的版本各自成一系列",
+    kept(["0.0.0-fixture", "0.0.0-older"], "0.0.0-fixture") ===
+      "0.0.0-fixture,0.0.0-older",
+  );
+  for (const { name, dir } of productSites()) {
+    const contentRoot = join(repo, dir, "content");
+    const retired = existsSync(contentRoot) ? retiredVersions(contentRoot) : [];
+    expect(
+      `${name} 内容目录不含超出保留规则的版本（多余的用 pnpm content:prune 删除）`,
+      retired.length === 0,
+      retired.join(", "),
+    );
+  }
+};
+
 try {
   testCheckSite();
   testSeoAndA11y();
   testAnalytics();
   testCompatibility();
+  testRetention();
   productSites().forEach(testProductSite);
 } finally {
   rmSync(tmp, { recursive: true, force: true });
