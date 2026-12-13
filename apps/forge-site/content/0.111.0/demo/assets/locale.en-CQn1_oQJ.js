@@ -1,0 +1,1 @@
+import{d as e}from"./service-visitor-iFLiYNPk.js";import"./vue-BvoEwrkf.js";import"./lodash-CubKM1V4.js";const o=e("settings",{route:{title:"Personal settings"},save:"Save",saved:"Saved",detailTitle:"Profile",form:{name:"Nickname",email:"Email",emailTip:"Your sign-in email; it can't be changed here",bio:"Bio",notifyOnDone:"Notify when tasks finish"}});export{o as default};
