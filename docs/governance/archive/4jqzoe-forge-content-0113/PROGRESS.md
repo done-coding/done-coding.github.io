@@ -19,7 +19,7 @@ forge 0.113.0 已发布（`done-coding-forge@a2e35e2`）。本批在 forge 仓�
 | `pnpm content:prune` 删除 0.108.1 | 已完成 | `eb23da9` |
 | `pnpm verify`、`pnpm lint` | 已完成 | `eb23da9` |
 | 本地预览：`/forge/` 首页、文档、演示正常 | 已完成 | `eb23da9` |
-| 刷新 forge-site、根快照，归档本批，`done-coding harness lists` / `check` 通过 | 已完成 | |
+| 刷新 forge-site、根快照，归档本批，`done-coding harness lists` / `check` 通过 | 已完成 | `3612861` |
 | 收工 | | |
 
 ## 边界
@@ -36,4 +36,4 @@ forge 0.113.0 已发布（`done-coding-forge@a2e35e2`）。本批在 forge 仓�
 
 ## 收口
 
-内容 `eb23da9`，快照与归档见本批提交。未完成：无。推送上线由用户授权执行，线上复查在推送后做。
+内容 `eb23da9`，快照与归档 `3612861`。未完成：无。推送上线由用户授权执行，线上复查在推送后做。
