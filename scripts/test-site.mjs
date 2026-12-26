@@ -414,8 +414,25 @@ const testAnalytics = () => {
     read(portalOn.dist, "privacy.html").includes("request 的 GitHub 仓库"),
   );
 
+  expect(
+    "门户助手入口记录点击事件",
+    /<a\s+class="entry"\s+href="https:\/\/assistant\.donextive\.online\/"\s+data-umami-event="portal-to-assistant"\s*>/.test(
+      home,
+    ),
+  );
+
   const privacyOff = read(portalOff.dist, "privacy.html");
   const privacyOn = read(portalOn.dist, "privacy.html");
+  expect(
+    "两种统计开关都写明助手的提问发给谁、记录在哪",
+    [privacyOff, privacyOn].every(
+      (html) => html.includes("阿里云百炼") && html.includes("Langfuse"),
+    ),
+  );
+  expect(
+    "隐私说明写明门户到助手的点击事件",
+    privacyOn.includes("和 done-coding 助手的事件"),
+  );
   expect(
     "两种统计开关都显示徽章隐私说明",
     [privacyOff, privacyOn].every(
