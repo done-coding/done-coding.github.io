@@ -19,7 +19,7 @@ forge 0.114.2 已发布（`done-coding-forge@9943449`），文档新增「使用
 | `pnpm content:prune` 删除 0.114.0 | 已完成 | `c7996ad` |
 | `pnpm verify`、`pnpm lint` | 已完成 | `c7996ad` |
 | 本地预览：首页、两个新栏目、搜索、演示正常 | 已完成 | `c7996ad` |
-| 刷新 forge-site、site-platform、根快照，归档本批，`done-coding harness lists` / `check` 通过 | 已完成 | |
+| 刷新 forge-site、site-platform、根快照，归档本批，`done-coding harness lists` / `check` 通过 | 已完成 | `7b73e6f` |
 | 收工 | | |
 
 ## 边界
@@ -38,4 +38,4 @@ forge 0.114.2 已发布（`done-coding-forge@9943449`），文档新增「使用
 
 ## 收口
 
-内容 `c7996ad`，快照与归档见本批提交。未完成：无。推送上线由用户授权执行（与 3z7j7s 的 3 个提交一起），线上复查在推送后做。
+内容 `c7996ad`，快照与归档 `7b73e6f`。未完成：无。推送上线由用户授权执行（与 3z7j7s 的 3 个提交一起），线上复查在推送后做。
