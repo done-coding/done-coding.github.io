@@ -19,7 +19,7 @@ forge 0.114.3 已发布（`done-coding-forge@c7d4c37`）。本批在 forge 仓�
 | `pnpm content:prune` 删除 0.114.2 | 已完成 | `eee62c6` |
 | `pnpm verify`、`pnpm lint` | 已完成 | `eee62c6` |
 | 预览：首页、使用指南、升级说明、搜索、演示正常 | 已完成 | `eee62c6` |
-| 刷新 forge-site、根快照，归档本批，`done-coding harness lists` / `check` 通过 | 已完成 | |
+| 刷新 forge-site、根快照，归档本批，`done-coding harness lists` / `check` 通过 | 已完成 | `e4062e5` |
 | 收工 | | |
 
 ## 边界
@@ -37,4 +37,4 @@ forge 0.114.3 已发布（`done-coding-forge@c7d4c37`）。本批在 forge 仓�
 
 ## 收口
 
-内容 `eee62c6`，快照与归档见本批提交。未完成：无。推送上线由用户授权执行，线上复查在推送后做。
+内容 `eee62c6`，快照与归档 `e4062e5`。未完成：无。推送上线由用户授权执行，线上复查在推送后做。
