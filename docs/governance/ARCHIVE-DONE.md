@@ -3,7 +3,7 @@
 > 文档定位：快照型清单 · **[MUST] 由 `scripts/governance-lists.py` 重生成，[MUST NOT] 手工维护**
 > 归档目录 [MUST] 只留 `PROGRESS.md`（条目正文交付时删除）。
 
-共 **28** 个已交付批次。
+共 **29** 个已交付批次。
 
 | 批次 | 所涉领域 | 交付记录 |
 |---|---|---|
@@ -33,5 +33,6 @@
 | `r7k2qd-forge-content-0107` | forge-site · site-platform | [PROGRESS](archive/r7k2qd-forge-content-0107/PROGRESS.md) |
 | `tpkio7-template-documented-only` | product-acceptance | [PROGRESS](archive/tpkio7-template-documented-only/PROGRESS.md) |
 | `tz5nrg-real-content-ready` | cli-site · forge-site · site-platform | [PROGRESS](archive/tz5nrg-real-content-ready/PROGRESS.md) |
+| `v5m2qe-forge-content-0115` | forge-site · site-platform | [PROGRESS](archive/v5m2qe-forge-content-0115/PROGRESS.md) |
 | `v7k2pa-template-tooling` | site-platform | [PROGRESS](archive/v7k2pa-template-tooling/PROGRESS.md) |
 | `w5c9jh-forge-content-0109` | forge-site · site-platform | [PROGRESS](archive/w5c9jh-forge-content-0109/PROGRESS.md) |
