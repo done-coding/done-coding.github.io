@@ -20,7 +20,7 @@ forge 0.115.0 已发布（`done-coding-forge@e4bc875`，标签 `v0.115.0`）。�
 | 首页包列表登记 `@done-coding/forge-plugin-theme-mobile`，测试的徽章数 12 改 13 | 已完成 | `2694b23` |
 | `pnpm verify`、`pnpm lint` | 已完成 | `2694b23` |
 | 预览：首页、使用指南、新栏目、升级说明、搜索、演示正常 | 已完成 | `2694b23` |
-| 刷新 forge-site、site-platform、根快照，归档本批，`done-coding harness lists` / `check` 通过 | 已完成 | `DOCSHA` |
+| 刷新 forge-site、site-platform、根快照，归档本批，`done-coding harness lists` / `check` 通过 | 已完成 | `ef9d2e3` |
 | 收工 | | |
 
 ## 边界
@@ -39,4 +39,4 @@ forge 0.115.0 已发布（`done-coding-forge@e4bc875`，标签 `v0.115.0`）。�
 
 ## 收口
 
-内容 `2694b23`，快照与归档 `DOCSHA`。未完成：无。推送上线由用户授权执行，线上复查在推送后做。
+内容 `2694b23`，快照与归档 `ef9d2e3`。未完成：无。推送上线由用户授权执行，线上复查在推送后做。
