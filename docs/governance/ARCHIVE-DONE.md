@@ -3,7 +3,7 @@
 > 文档定位：快照型清单 · **[MUST] 由 `scripts/governance-lists.py` 重生成，[MUST NOT] 手工维护**
 > 归档目录 [MUST] 只留 `PROGRESS.md`（条目正文交付时删除）。
 
-共 **29** 个已交付批次。
+共 **30** 个已交付批次。
 
 | 批次 | 所涉领域 | 交付记录 |
 |---|---|---|
@@ -14,6 +14,7 @@
 | `4jqzoe-forge-content-0113` | forge-site | [PROGRESS](archive/4jqzoe-forge-content-0113/PROGRESS.md) |
 | `8j1b88-product-acceptance` | product-acceptance | [PROGRESS](archive/8j1b88-product-acceptance/PROGRESS.md) |
 | `a20950-forge-content-0105` | forge-site · site-platform | [PROGRESS](archive/a20950-forge-content-0105/PROGRESS.md) |
+| `c8x3wn-forge-assistant-panel` | forge-site · portal · site-platform | [PROGRESS](archive/c8x3wn-forge-assistant-panel/PROGRESS.md) |
 | `f7m1ue-forge-content-0112` | forge-site · site-platform | [PROGRESS](archive/f7m1ue-forge-content-0112/PROGRESS.md) |
 | `giljea-forge-content-01143` | forge-site | [PROGRESS](archive/giljea-forge-content-01143/PROGRESS.md) |
 | `h3qhwm-forge-site-shell` | forge-site · portal · site-platform | [PROGRESS](archive/h3qhwm-forge-site-shell/PROGRESS.md) |
