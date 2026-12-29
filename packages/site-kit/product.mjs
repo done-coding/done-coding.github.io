@@ -134,6 +134,16 @@ const searchOptions = {
   },
 };
 
+/** 助手站根地址可不配；配了必须能拼出 embed 页 */
+const checkAssistantUrl = (url, configUrl) => {
+  if (url !== undefined && !/^https:\/\/[a-z0-9.-]+\/$/.test(url)) {
+    throw new Error(
+      `产品站配置错误（${configUrl}）：assistantUrl 必须是以 / 结尾的 https 站根地址：${JSON.stringify(url)}`,
+    );
+  }
+  return url;
+};
+
 /**
  * 站点配置工厂，由各产品站的 .vitepress/config.mjs 调用。
  * SITE_CONTENT_DIR 仅供测试指向夹具或反例，正式构建读站点自己的 content/。
@@ -144,6 +154,7 @@ export const defineProductSite = ({
   title,
   tagline,
   packages = [],
+  assistantUrl,
 }) => {
   const siteRoot = fileURLToPath(new URL("..", configUrl));
   const content = loadContent(
@@ -205,6 +216,7 @@ export const defineProductSite = ({
   // 整站元数据（页面哈希表与含各版本侧栏的站点数据）拆成一个可缓存脚本，不内联进每页；
   // 否则它随版本数增长，旧版页面也会超出单页体积预算。说明见 README「元数据拆分」
   site.metaChunk = true;
+  site.themeConfig.assistantUrl = checkAssistantUrl(assistantUrl, configUrl);
   if (npmPackages.length > 0) {
     site.themeConfig.npmPackages = npmPackages;
   }

@@ -63,3 +63,17 @@ packages: [
 ```
 
 主题经 `themeConfig.npmPackages` 接收包清单：当前版本首页 hero 下方显示「npm 包」列表，对应文档页正文上方显示徽章，历史版本不显示。徽章图片来自 `https://img.shields.io/npm/v/<name>?logo=npm`，点击在新窗口打开 npm 包页面；构建不请求网络，访客浏览器加载图片时会请求第三方服务，隐私说明同时披露。
+
+## 助手面板
+
+`defineProductSite` 可选 `assistantUrl`（以 `/` 结尾的 https 站根地址）。配置后，当前版本的首页和文档页右下角显示助手按钮，点击在按钮上方展开面板，用 iframe 嵌入 `<assistantUrl>embed?theme=light|dark`；面板可在页面内放大铺满再还原；手机宽度下展开即占满全屏。历史版本不显示，因为助手按当前版本的文档回答。
+
+第一次点开才创建 iframe，收起只隐藏，放大只改尺寸，iframe 都不重载，对话不丢。双方用 `postMessage` 通信，都校验来源：
+
+| 方向     | `type`                        | 含义                                                |
+| -------- | ----------------------------- | --------------------------------------------------- |
+| 助手发出 | `done-coding-assistant:ready` | 页面可用；10 秒内没收到就显示失败说明和新标签页链接 |
+| 助手发出 | `done-coding-assistant:close` | 在 iframe 内按 Esc：放大时先还原，否则收起          |
+| 站点发出 | `done-coding-assistant:theme` | 明暗切换，附 `theme: "light"` 或 `"dark"`           |
+
+助手站的 `/embed` 必须用 CSP `frame-ancestors` 放行本站，且不能返回 `X-Frame-Options`。iframe 的存储按顶层站点分区，与直接打开助手站时不是同一份，两处的对话互不相通。

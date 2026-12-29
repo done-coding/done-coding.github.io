@@ -653,7 +653,7 @@ const productSites = () =>
   );
 
 const buildProduct = (
-  { dir, base, name: title, packages },
+  { dir, base, name: title, packages, assistantUrl },
   name,
   contentDir,
 ) => {
@@ -672,7 +672,7 @@ const buildProduct = (
   writeFileSync(
     config,
     `import { defineProductSite } from ${JSON.stringify(pathToFileURL(join(repo, "packages/site-kit/product.mjs")).href)};
-export default defineProductSite(${JSON.stringify({ configUrl: pathToFileURL(config).href, base, title, tagline: title, packages })});`,
+export default defineProductSite(${JSON.stringify({ configUrl: pathToFileURL(config).href, base, title, tagline: title, packages, assistantUrl })});`,
   );
   const outDir = join(tmp, name);
   const result = run(
@@ -1011,6 +1011,35 @@ const testFormalSite = (site) => {
     `${name} 正式首页徽章数量`,
     badgeCount(formalHome) === (base === "/forge/" ? 13 : 16),
   );
+  const hasAssistant = (path) =>
+    read(formal, path).includes('class="assistant-launcher"');
+  if (base === "/forge/") {
+    const { version } = JSON.parse(
+      read(join(repo, site.dir, "content"), "current.json"),
+    );
+    const older = readdirSync(join(formal, "v")).find((dir) => dir !== version);
+    expect(
+      `${name} 首页与文档页有助手按钮`,
+      hasAssistant("index.html") && hasAssistant("docs/index.html"),
+    );
+    expect(
+      `${name} 历史版本没有助手按钮`,
+      !hasAssistant(`v/${older}/index.html`) &&
+        !hasAssistant(`v/${older}/docs/index.html`),
+    );
+    const invalid = buildProduct(
+      { ...site, assistantUrl: "http://example.com/" },
+      `${name}-assistant-invalid`,
+      fixture,
+    );
+    expect(
+      `${name} assistantUrl 不合法时构建失败并说明`,
+      invalid.status !== 0 && invalid.output.includes("assistantUrl"),
+      invalid.output,
+    );
+  } else {
+    expect(`${name} 未配置助手时没有按钮`, !hasAssistant("index.html"));
+  }
   if (base === "/cli/") {
     const nav = JSON.parse(
       read(join(repo, site.dir, "content/0.24.0"), "nav.json"),
