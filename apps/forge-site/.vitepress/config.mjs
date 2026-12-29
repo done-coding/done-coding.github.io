@@ -40,6 +40,9 @@ export default defineProductSite({
       name: "@done-coding/forge-plugin-theme",
     },
     {
+      name: "@done-coding/forge-plugin-theme-mobile",
+    },
+    {
       name: "@done-coding/forge-plugin-tour",
     },
   ],

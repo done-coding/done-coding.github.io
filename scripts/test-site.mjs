@@ -1009,7 +1009,7 @@ const testFormalSite = (site) => {
   }
   expect(
     `${name} 正式首页徽章数量`,
-    badgeCount(formalHome) === (base === "/forge/" ? 12 : 16),
+    badgeCount(formalHome) === (base === "/forge/" ? 13 : 16),
   );
   if (base === "/cli/") {
     const nav = JSON.parse(

@@ -1,0 +1,1 @@
+import{d as e}from"./service-visitor-DKibTx4k.js";import"./vue-BGLpBgF4.js";import"./lodash-B-H3S7zu.js";const n=e("modal-login",{title:"Sign in again",submit:"Sign in",account:"Account",accountRequired:"Please enter your account",pwd:"Password",pwdRequired:"Please enter your password"});export{n as default};
