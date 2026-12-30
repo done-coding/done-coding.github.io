@@ -1,7 +1,14 @@
 <script setup>
 // 右下角的助手按钮与面板。助手是单独的网站，用 iframe 嵌入它的 /embed 页；
 // 第一次点开才加载，收起时只隐藏，对话不丢。消息约定见 README「助手面板」。
-import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import {
+  computed,
+  nextTick,
+  onBeforeUnmount,
+  onMounted,
+  ref,
+  watch,
+} from "vue";
 import { useData } from "vitepress";
 
 const READY_TIMEOUT = 10000;
@@ -87,15 +94,13 @@ watch(isDark, () => {
     sendTheme();
   }
 });
-watch(
-  open,
-  (value) => {
-    if (value) {
-      closer.value?.focus();
-    }
-  },
-  { flush: "post" },
-);
+watch(open, async (value) => {
+  if (value) {
+    // 再次打开时要等 v-show 把面板显示出来，隐藏的元素不能获得焦点
+    await nextTick();
+    closer.value?.focus();
+  }
+});
 onMounted(() => {
   window.addEventListener("message", onMessage);
   window.addEventListener("keydown", onKeydown);
