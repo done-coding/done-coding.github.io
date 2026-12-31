@@ -8,7 +8,7 @@ on:
 jobs:
   labels:
     # 跳过程序账号自己的改动，避免循环触发
-    if: ${{ !contains(fromJSON('["yard-bot","yard-decider","yard-sync"]'), gitea.event.sender.login) }}
+    if: ${{ !contains(fromJSON('["yard-worker","yard-decider","yard-sync"]'), gitea.event.sender.login) }}
     runs-on: mac-ai
     timeout-minutes: 5
     env:
