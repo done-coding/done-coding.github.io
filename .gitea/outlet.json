@@ -1,0 +1,9 @@
+{
+  "type": "git-branch",
+  "remote": "git@github.com:done-coding/done-coding.github.io.git",
+  "branch": "master",
+  "site": {
+    "url": "https://done-coding.github.io/",
+    "minutes": 20
+  }
+}

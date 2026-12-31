@@ -1,0 +1,19 @@
+{
+  "tests": "^(acceptance/test/.*\\.test\\.mjs|scripts/(test|check)-site\\.mjs)$",
+  "cases": "^\\s*(test|it|describe)(\\.\\w+)?\\(|^\\s*expect\\(",
+  "skips": "\\b(test|it|describe)\\.(skip|todo|only)\\(|\\b(skip|todo|only): *(true|[\"'`])",
+  "asserts": "\\bassert[.(]|\\bexpect\\(",
+  "config": [
+    {
+      "files": "^package\\.json$",
+      "lines": "\"(verify|build|check|lint[:\\w]*|acceptance:test)\" *:"
+    },
+    {
+      "files": "^(\\.eslintrc\\.cjs|\\.ls-lint\\.yml|\\.prettierrc\\.cjs|\\.prettierignore)$"
+    },
+    {
+      "files": "^site\\.config\\.json$",
+      "lines": "KB\\b|budgets"
+    }
+  ]
+}

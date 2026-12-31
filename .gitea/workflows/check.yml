@@ -1,0 +1,72 @@
+# 检查：把合并请求和最新主干合在一起，构建整站、检查站点、跑 lint；通过就自动合并，没通过就打回重做。
+# yard 是自托管 Gitea 上由单子驱动的交付工具（shipyard），命令装在执行端上，不随仓分发。
+# 不能给整个流程设 concurrency：重做后的新提交会取消正在运行的 rework。
+name: 检查
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+jobs:
+  test:
+    # 默认在 heavy 执行端的一次性容器里跑，可用仓变量 SHIPYARD_CHECK_RUNNER 改
+    runs-on: ${{ vars.SHIPYARD_CHECK_RUNNER || 'heavy' }}
+    timeout-minutes: 30
+    env:
+      TOKEN: ${{ gitea.token }}
+      URL: ${{ gitea.server_url }}/${{ gitea.repository }}.git
+      SHA: ${{ gitea.event.pull_request.head.sha }}
+      PULL: ${{ gitea.event.pull_request.number }}
+      BASE: ${{ gitea.event.pull_request.base.ref }}
+    steps:
+      # 直接用 git 取代码，不依赖从 GitHub 下载 checkout 动作
+      - name: 取代码并合上主干
+        run: |
+          git init -q .
+          auth="Authorization: Basic $(printf 'x-access-token:%s' "$TOKEN" | base64 | tr -d '\n')"
+          GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=http.extraHeader GIT_CONFIG_VALUE_0="$auth" \
+            git fetch -q "$URL" "+refs/pull/$PULL/head:refs/heads/pull" "+refs/heads/$BASE:refs/heads/base"
+          test "$(git rev-parse pull)" = "$SHA"
+          git checkout -q base
+          git -c user.name=yard-check -c user.email=yard-check@noreply.invalid merge -q --no-edit pull
+      # pnpm verify 与 .github/workflows/pages.yml 一致，另外跑 lint 和验收运行器的单测
+      - name: 构建、站点检查、lint
+        env:
+          TOKEN: ""
+          CI: "1"
+          # 不安装提交钩子
+          HUSKY: "0"
+        run: |
+          corepack enable
+          pnpm install --frozen-lockfile
+          pnpm verify
+          pnpm lint
+          pnpm acceptance:test
+  # 按检查结果合并或打回；重跑检查时会重新判断
+  decide:
+    needs: test
+    if: always()
+    runs-on: mac-ai
+    timeout-minutes: 45
+    env:
+      SHIPYARD_APPROVER: ${{ vars.SHIPYARD_APPROVER }}
+      SHIPYARD_AUTO_MERGE: ${{ vars.SHIPYARD_AUTO_MERGE }}
+      REPO: ${{ gitea.repository }}
+      PULL: ${{ gitea.event.pull_request.number }}
+      SHA: ${{ gitea.event.pull_request.head.sha }}
+      RUN: ${{ gitea.run_id }}
+    steps:
+      - run: |
+          export PATH="$HOME/.shipyard/bin:$PATH"
+          yard decide --repo "$REPO" --pull "$PULL" --sha "$SHA" --run "$RUN"
+  # 被打回时起一个新会话修改，提交后触发新的检查；没有打回就直接结束
+  rework:
+    needs: decide
+    if: always()
+    runs-on: mac-ai
+    timeout-minutes: 175
+    env:
+      REPO: ${{ gitea.repository }}
+      PULL: ${{ gitea.event.pull_request.number }}
+    steps:
+      - run: |
+          export PATH="$HOME/.shipyard/bin:$PATH"
+          yard rework --repo "$REPO" --pull "$PULL"

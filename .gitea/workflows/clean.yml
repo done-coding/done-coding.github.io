@@ -1,0 +1,17 @@
+# 清理：关单时删掉这张单子的工作副本、会话窗口和任务分支。
+# yard 是自托管 Gitea 上由单子驱动的交付工具（shipyard），命令装在执行端上，不随仓分发。
+name: 清理
+on:
+  issues:
+    types: [closed]
+jobs:
+  clean:
+    runs-on: mac-ai
+    timeout-minutes: 5
+    env:
+      REPO: ${{ gitea.repository }}
+      ISSUE: ${{ gitea.event.issue.number }}
+    steps:
+      - run: |
+          export PATH="$HOME/.shipyard/bin:$PATH"
+          yard clean --repo "$REPO" --issue "$ISSUE"

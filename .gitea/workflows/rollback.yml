@@ -1,0 +1,32 @@
+# 回退：给回退单贴 ready，或在 Actions 里手动运行。在上游仓加一个内容等于旧版的提交，不改写历史。
+# yard 是自托管 Gitea 上由单子驱动的交付工具（shipyard），命令装在执行端上，不随仓分发。
+name: 回退正式
+# 用专门的执行端 mac-urgent，不和其他作业排队；正在进行的发布会让路。不能设 concurrency
+on:
+  issues:
+    types: [labeled]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: "退到哪个提交（完整的 40 位）。不填就是上一版"
+        required: false
+        type: string
+jobs:
+  # 不是回退单的由 yard 判断后直接结束
+  rollback:
+    if: gitea.event_name == 'workflow_dispatch' || contains(gitea.event.changes.added_labels.*.name, 'ready')
+    runs-on: mac-urgent
+    timeout-minutes: 60
+    env:
+      SHIPYARD_ACTOR: ${{ gitea.event.sender.login }}
+      SHIPYARD_APPROVER: ${{ vars.SHIPYARD_APPROVER }}
+      SHIPYARD_APPROVED_AT: ${{ gitea.event.issue.updated_at }}
+      # 单子内容只经环境变量传入，不拼进脚本文本，避免注入
+      SHIPYARD_ISSUE_BODY: ${{ gitea.event.issue.body }}
+      REPO: ${{ gitea.repository }}
+      ISSUE: ${{ gitea.event.issue.number }}
+      VERSION: ${{ inputs.version }}
+    steps:
+      - run: |
+          export PATH="$HOME/.shipyard/bin:$PATH"
+          yard rollback --repo "$REPO" ${ISSUE:+--issue "$ISSUE"} ${VERSION:+--to "$VERSION"}

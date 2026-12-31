@@ -1,0 +1,28 @@
+# 接单：开发单贴上 ready 时，起一个 AI 会话按单子做，做完提合并请求。
+# yard 是自托管 Gitea 上由单子驱动的交付工具（shipyard），命令装在执行端上，不随仓分发。
+name: 接单
+on:
+  issues:
+    types: [labeled]
+jobs:
+  accept:
+    # Gitea 的 labeled 事件没有 label 字段，新加的标签在 changes.added_labels
+    if: contains(gitea.event.changes.added_labels.*.name, 'ready')
+    runs-on: mac-ai
+    # 会话超过 165 分钟时，由 yard 重新触发一个作业继续等待
+    timeout-minutes: 175
+    env:
+      # 取贴标签那一刻的单子内容。只经环境变量传入，不拼进脚本文本，避免注入
+      SHIPYARD_ISSUE_TITLE: ${{ gitea.event.issue.title }}
+      SHIPYARD_ISSUE_BODY: ${{ gitea.event.issue.body }}
+      # 贴标签的账号有没有资格，由 yard 判断
+      SHIPYARD_ACTOR: ${{ gitea.event.sender.login }}
+      SHIPYARD_APPROVER: ${{ vars.SHIPYARD_APPROVER }}
+      # 默认的执行者，单子可以另外指定
+      SHIPYARD_WORKER: ${{ vars.SHIPYARD_WORKER }}
+      REPO: ${{ gitea.repository }}
+      ISSUE: ${{ gitea.event.issue.number }}
+    steps:
+      - run: |
+          export PATH="$HOME/.shipyard/bin:$PATH"
+          yard exec --repo "$REPO" --issue "$ISSUE"

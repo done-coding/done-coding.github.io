@@ -1,0 +1,40 @@
+# 发布：改动进主干后提一张发布单，等放行账号贴 ready，再把那个提交快进推到上游仓，由上游发布页面。
+# 上游地址写在 .gitea/outlet.json。
+# yard 是自托管 Gitea 上由单子驱动的交付工具（shipyard），命令装在执行端上，不随仓分发。
+name: 发布
+# 发布由 yard 排队，同一时间只发一个。不能设 concurrency：排队中的运行会被取消
+on:
+  push:
+    branches: [main, master]
+  issues:
+    types: [labeled]
+jobs:
+  # 直接推到主干的提交也要经过发布单才能到上游
+  open:
+    if: gitea.event_name == 'push'
+    runs-on: mac-ai
+    timeout-minutes: 10
+    env:
+      SHIPYARD_APPROVER: ${{ vars.SHIPYARD_APPROVER }}
+      REPO: ${{ gitea.repository }}
+      SHA: ${{ gitea.sha }}
+    steps:
+      - run: |
+          export PATH="$HOME/.shipyard/bin:$PATH"
+          yard merged --repo "$REPO" --sha "$SHA"
+  # 事件里单子原有的标签不完整，无法在这里区分单子种类；由 yard 判断，不是发布单就直接结束
+  release:
+    if: gitea.event_name == 'issues' && contains(gitea.event.changes.added_labels.*.name, 'ready')
+    runs-on: mac-ai
+    timeout-minutes: 175
+    env:
+      SHIPYARD_ACTOR: ${{ gitea.event.sender.login }}
+      SHIPYARD_APPROVER: ${{ vars.SHIPYARD_APPROVER }}
+      # 单子内容只经环境变量传入，不拼进脚本文本，避免注入
+      SHIPYARD_ISSUE_BODY: ${{ gitea.event.issue.body }}
+      REPO: ${{ gitea.repository }}
+      ISSUE: ${{ gitea.event.issue.number }}
+    steps:
+      - run: |
+          export PATH="$HOME/.shipyard/bin:$PATH"
+          yard release --repo "$REPO" --issue "$ISSUE"

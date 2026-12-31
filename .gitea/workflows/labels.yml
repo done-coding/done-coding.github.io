@@ -1,0 +1,21 @@
+# 标签兜底：状态标签被误贴或误摘时改回来，并在单子上说明。
+# yard 是自托管 Gitea 上由单子驱动的交付工具（shipyard），命令装在执行端上，不随仓分发。
+name: 标签兜底
+on:
+  issues:
+    # 贴和摘都可能以 labeled 事件发出
+    types: [labeled, unlabeled]
+jobs:
+  labels:
+    # 跳过程序账号自己的改动，避免循环触发
+    if: ${{ !contains(fromJSON('["yard-bot","yard-decider","yard-sync"]'), gitea.event.sender.login) }}
+    runs-on: mac-ai
+    timeout-minutes: 5
+    env:
+      SHIPYARD_ACTOR: ${{ gitea.event.sender.login }}
+      REPO: ${{ gitea.repository }}
+      ISSUE: ${{ gitea.event.issue.number }}
+    steps:
+      - run: |
+          export PATH="$HOME/.shipyard/bin:$PATH"
+          yard labels --repo "$REPO" --issue "$ISSUE"
