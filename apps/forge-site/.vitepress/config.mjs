@@ -26,6 +26,9 @@ export default defineProductSite({
       name: "@done-coding/forge-form",
     },
     {
+      name: "@done-coding/forge-kit-a2ui",
+    },
+    {
       name: "@done-coding/forge-kit-agent",
     },
     {

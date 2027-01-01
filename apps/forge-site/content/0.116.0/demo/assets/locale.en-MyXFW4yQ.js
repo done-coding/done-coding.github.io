@@ -1,0 +1,1 @@
+import{d as e}from"./service-visitor-DPp06TsM.js";import"./vue-jvGZ_r-D.js";import"./lodash-B-H3S7zu.js";const i=e("modal-quick-create",{title:"Quick create draft",draftTitle:"Title",draftTitleRequired:"Please enter a title",tags:"Tags"});export{i as default};
