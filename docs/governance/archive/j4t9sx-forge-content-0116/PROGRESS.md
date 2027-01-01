@@ -20,7 +20,7 @@ forge 0.116.0 已发布（`done-coding-forge@8bca776`，标签 `v0.116.0`）。�
 | 首页包列表登记 `@done-coding/forge-kit-a2ui`，测试的徽章数 13 改 14 | 已完成 | `a4f5120` |
 | `pnpm verify`、`pnpm lint` | 已完成 | `a4f5120` |
 | 预览：首页、使用指南、升级说明、新增页、搜索、演示正常 | 已完成 | `a4f5120` |
-| 刷新 forge-site、site-platform、根快照，归档本批，`done-coding harness lists` / `check` 通过 | 已完成 | `待回填` |
+| 刷新 forge-site、site-platform、根快照，归档本批，`done-coding harness lists` / `check` 通过 | 已完成 | `a080cbe` |
 | 收工 | | |
 
 ## 边界
@@ -38,4 +38,4 @@ forge 0.116.0 已发布（`done-coding-forge@8bca776`，标签 `v0.116.0`）。�
 
 ## 收口
 
-内容 `a4f5120`，快照与归档 `待回填`。未完成：无。线上复查在用户放行上线后做。
+内容 `a4f5120`，快照与归档 `a080cbe`。未完成：无。线上复查在用户放行上线后做。
